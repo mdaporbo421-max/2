@@ -1,0 +1,40 @@
+{
+  "displayName": "United States",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory federal-level deductions and a representative health-insurance range. State/local taxes and state-specific deductions are not included here but can be added under subnational.",
+  "incomeTax": {
+    "type": "marginal",
+    "placeholder": true,
+    "brackets": [
+      { "upTo": 11000, "rate": 0.10 },
+      { "upTo": 44725, "rate": 0.12 },
+      { "upTo": 95375, "rate": 0.22 },
+      { "upTo": 182100, "rate": 0.24 },
+      { "upTo": null, "rate": 0.32 }
+    ],
+    "notes": "Simplified federal bracket approximation for demonstration. Use IRS Publication 15-T for production-grade withholding."
+  },
+  "contributions": [
+    { "label": "Social Security (employee)", "base": "gross", "rate": 0.062, "ceilingAnnual": 175200, "notes": "Employee OASDI portion (6.2%) up to SSA cap." },
+    { "label": "Medicare (employee)", "base": "gross", "rate": 0.0145, "notes": "Employee Medicare (1.45%). Additional Medicare surtax of 0.9% applies above threshold." }
+  ],
+  "surtaxes": [
+    { "label": "Additional Medicare surtax (employee)", "type": "threshold", "threshold": 200000, "rate": 0.009 }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Health insurance (employee share - representative range)", "currency": "USD", "amountAnnualRange": [1200,6000], "notes": "Representative employee-paid share; override supported in UI." }
+  ],
+  "subnational": {},
+  "garnishments": [
+    { "label": "Default child support (preset)", "type": "percent", "rate": 0.05, "notes": "Optional preset. Applied only if user chooses to enable garnishments." }
+  ],
+  "employerContributions": [
+    { "label": "Social Security (employer)", "base": "gross", "rate": 0.062, "ceilingAnnual": 175200 },
+    { "label": "Medicare (employer)", "base": "gross", "rate": 0.0145 }
+  ],
+  "sources": [
+    { "document_title": "IRS Publication 15 (Employer's Tax Guide)", "source_url": "https://www.irs.gov/pub/irs-pdf/p15.pdf" },
+    { "document_title": "Social Security Administration - taxable wage base", "source_url": "https://www.ssa.gov/" }
+  ],
+  "disclaimer": "Federal-level mandatory deductions included. State and local deductions must be added separately per jurisdiction. Use official IRS/SSA resources for production calculations."
+}

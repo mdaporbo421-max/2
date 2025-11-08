@@ -1,0 +1,24 @@
+{
+  "displayName": "Ireland",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions: PAYE (income tax), USC (Universal Social Charge), PRSI (Pay Related Social Insurance). Health insurance is typically private and optional; included as recurring range if user wants to model it.",
+  "incomeTax": {
+    "type": "marginal",
+    "placeholder": true,
+    "notes": "PAYE withholding requires tax credits, pay frequency conversions and up-to-date bands – use Revenue tables for production."
+  },
+  "contributions": [
+    { "label": "PRSI (employee)", "base": "gross", "rate": 0.04, "notes": "Employee PRSI often 4% for many employees; depends on PRSI class and conditions." },
+    { "label": "USC (employee)", "base": "gross", "rate": null, "notes": "USC has multiple bands; placeholder here." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Health insurance (private)", "currency": "EUR", "amountAnnualRange": [600,2400] }
+  ],
+  "employerContributions": [
+    { "label": "Employer PRSI", "base": "gross", "rate": 0.11 }
+  ],
+  "sources": [
+    { "document_title": "Revenue - Employer PAYE/PRSI guidance", "source_url": "https://www.revenue.ie/en/companies-and-charities/payroll/" }
+  ],
+  "disclaimer": "PAYE/USC require official bands and tax credits. Use Revenue materials for precise withholding."
+}

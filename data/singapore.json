@@ -1,0 +1,34 @@
+{
+  "displayName": "Singapore",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions: CPF contributions for Singapore citizens and PRs (age-banded). Foreigners are often exempt. Income tax is typically settled annually; payroll withholding is less common. A representative private health-insurance range is included as optional recurring.",
+  "incomeTax": {
+    "type": "withholdingTable",
+    "placeholder": true,
+    "notes": "Most resident individuals file and pay annually, but employer arrangements may include withholding. This file provides contribution modeling."
+  },
+  "contributions": [
+    { "label": "CPF (employee)", "base": "gross", "ageBands": [
+        { "ageMax": 55, "rate": 0.20 },
+        { "ageMin": 56, "ageMax": 60, "rate": 0.13 },
+        { "ageMin": 61, "ageMax": 65, "rate": 0.075 },
+        { "ageMin": 66, "rate": 0.05 }
+      ], "notes": "Employee CPF rates are age-banded; apply only to citizens/PRs." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Private health insurance (optional)", "currency": "SGD", "amountAnnualRange": [300,2400] }
+  ],
+  "employerContributions": [
+    { "label": "CPF (employer)", "base": "gross", "ageBands": [
+        { "ageMax": 55, "rate": 0.17 },
+        { "ageMin": 56, "ageMax": 60, "rate": 0.13 },
+        { "ageMin": 61, "ageMax": 65, "rate": 0.09 },
+        { "ageMin": 66, "rate": 0.075 }
+      ] }
+  ],
+  "sources": [
+    { "document_title": "CPF official site", "source_url": "https://www.cpf.gov.sg/" },
+    { "document_title": "IRAS - Singapore tax authority", "source_url": "https://www.iras.gov.sg/" }
+  ],
+  "disclaimer": "CPF applies only to citizens and PRs; foreigners often exempt. Verify CPF/IRAS pages for up-to-date rates and ceilings."
+}

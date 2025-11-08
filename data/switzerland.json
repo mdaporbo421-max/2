@@ -1,0 +1,28 @@
+{
+  "displayName": "Switzerland",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions: AHV/IV/EO, ALV (unemployment), BVG occupational pension employee share when applicable, NBU (non-occupational accident) when paid by employee. Health insurance is typically paid directly by individuals (included as recurring range). Cantonal withholding applies to certain foreigners (Quellensteuer).",
+  "incomeTax": {
+    "type": "withholdingByCanton",
+    "placeholder": true,
+    "notes": "Cantonal tables required for precise withholding; non-resident source withholding applies to some employees."
+  },
+  "contributions": [
+    { "label": "AHV/IV/EO (employee)", "base": "gross", "rate": 0.053, "ceilingAnnual": 148200 },
+    { "label": "ALV (employee)", "base": "gross", "rate": 0.011, "ceilingAnnual": 148200 },
+    { "label": "BVG (employee typical)", "base": "coordinatedSalary", "rate": 0.035, "minSalaryAnnual": 22050, "maxSalaryAnnual": 88200, "notes": "Employee share varies by age; typical range included in notes." },
+    { "label": "NBU (employee)", "base": "gross", "rate": 0.02, "notes": "Non-occupational accident insurance (varies by insurer)." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Health insurance (individual premiums)", "currency": "CHF", "amountAnnualRange": [2400,7200], "notes": "Private health-insurance premiums are usually paid directly by employees." }
+  ],
+  "employerContributions": [
+    { "label": "AHV/IV/EO (employer)", "base": "gross", "rate": 0.053, "ceilingAnnual": 148200 },
+    { "label": "ALV (employer)", "base": "gross", "rate": 0.011, "ceilingAnnual": 148200 }
+  ],
+  "sources": [
+    { "document_title": "Swiss social insurance overview", "source_url": "https://www.ch.ch/en/social-insurance/" },
+    { "document_title": "BVG occupational pension (Federal Office)", "source_url": "https://www.bsv.admin.ch/bsv/en/home.html" }
+  ],
+  "disclaimer": "Cantonal rates and insurer premiums vary. Use official canton tables and insurer quotes for production calculations."
+}

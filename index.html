@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paycheck — Remaining After Deductions (Final)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{--bg:#f3f6f9;--card:#ffffff;--accent:#0b74f6}
+    body{font-family:Inter,system-ui,Arial;margin:0;background:var(--bg);padding:20px;color:#0f172a}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+    .logo{width:56px;height:56px;background:var(--accent);border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06);margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:16px}
+    @media(max-width:920px){.grid{grid-template-columns:1fr}}
+    select,input,button{padding:10px;border-radius:8px;border:1px solid #d1d5db;font-size:14px}
+    .form-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+    .col{flex:1;min-width:160px}
+    .primary{background:var(--accent);color:#fff;border:none;cursor:pointer;font-weight:700;padding:10px 14px;border-radius:8px}
+    .kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .kpi{flex:1;min-width:160px;padding:12px;border-radius:10px;background:#f8fbff;border:1px solid #e6eef9}
+    .big{font-size:18px;font-weight:700}
+    .tiny{font-size:12px;color:#6b7280}
+    .card canvas{width:100% !important; height:200px !important;}
+    .small-muted{font-size:12px;color:#6b7280}
+    .meta{font-size:12px;color:#6b7280;margin-top:8px}
+    .link{color:var(--accent);text-decoration:none}
+    footer{margin-top:18px;font-size:13px;color:#6b7280}
+    .muted{color:#6b7280;font-size:13px}
+    .input-inline{display:flex;gap:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">PAY</div>
+        <div>
+          <div style="font-weight:700">Paycheck — Remaining After Deductions</div>
+          <div class="tiny">8-country offline-capable final demo — itemized per-period and annual breakdown</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="exportPdf" class="primary">Export PDF</button>
+        <button id="exportCsv" style="padding:10px 12px">Export CSV</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="form-row">
+        <div class="col">
+          <label for="country">Country</label>
+          <select id="country" style="width:100%"></select>
+        </div>
+        <div class="col">
+          <label for="region">Region / State / Canton (if applicable)</label>
+          <select id="region" style="width:100%"><option value="">(not required)</option></select>
+        </div>
+        <div class="col">
+          <label for="frequency">Pay frequency</label>
+          <select id="frequency" style="width:100%">
+            <option value="monthly">Monthly</option>
+            <option value="biweekly">Biweekly</option>
+            <option value="weekly">Weekly</option>
+            <option value="semimonthly">Semimonthly</option>
+            <option value="annual">Annual</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="col" style="flex:0 0 360px">
+          <label for="gross">Gross pay (per period)</label>
+          <input id="gross" type="number" value="3000" />
+        </div>
+
+        <div class="col">
+          <label for="filing">Filing status / tax class</label>
+          <select id="filing" style="width:100%">
+            <option value="default">Default</option>
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+            <option value="head">Head</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="age">Age</label>
+          <input id="age" type="number" value="30" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="col" style="flex:0 0 360px">
+          <label for="preTax">Pre-tax deduction (percent or absolute)</label>
+          <div class="input-inline">
+            <input id="preTaxVal" type="number" placeholder="value" style="flex:1" />
+            <select id="preTaxType" style="width:140px">
+              <option value="percent">%</option>
+              <option value="absolute">Absolute</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col">
+          <label for="extraDeduction">Extra deduction (per period)</label>
+          <input id="extraDeduction" type="number" value="0" />
+        </div>
+
+        <div class="col">
+          <label>&nbsp;</label>
+          <div style="display:flex;gap:8px">
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="showEmployer" /> Show employer costs</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="col" style="flex:0 0 360px">
+          <label for="healthOverride">Health insurance override (annual, optional)</label>
+          <input id="healthOverride" type="number" placeholder="annual amount (optional)" />
+        </div>
+        <div class="col">
+          <label for="garnishToggle">Apply default garnishments</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input type="checkbox" id="garnishToggle" /> <span class="muted">(applies country defaults if any)</span>
+          </div>
+        </div>
+        <div class="col">
+          <label>&nbsp;</label>
+          <div style="display:flex;gap:8px">
+            <button id="calc" class="primary">Calculate</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><div class="tiny">Gross (annual)</div><div id="grossAnnual" class="big">—</div></div>
+        <div class="kpi"><div class="tiny">Taxable income (annual)</div><div id="taxableAnnual" class="big">—</div></div>
+        <div class="kpi"><div class="tiny">Total deductions (annual)</div><div id="totalDeductions" class="big">—</div></div>
+        <div class="kpi"><div class="tiny">Net pay (annual)</div><div id="netAnnual" class="big">—</div></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="leftCard">
+        <h3 style="margin:0 0 8px">Breakdown (annual & per-period)</h3>
+        <div id="breakdown" class="tiny">—</div>
+        <div class="meta" id="sources">Data sources: <span id="sourcesList">—</span></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px">Deductions chart</h3>
+        <canvas id="chart" height="260"></canvas>
+        <div style="margin-top:10px" class="small-muted">Chart shows per-period deduction vs net pay.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">Country data & notes (editable)</h3>
+      <div class="small-muted">This section displays the full country JSON loaded from /data. You may edit these files to improve accuracy; every JSON includes sources and last_updated.</div>
+      <pre id="dataDump" style="max-height:260px;overflow:auto;background:#f8fbff;border-radius:8px;padding:12px;margin-top:8px"></pre>
+    </div>
+
+    <footer>Make sure the /data directory (data/{country}.json and data/index.json) is present at the same origin as this file. The app will fetch them at runtime.</footer>
+  </div>
+
+<script type="module">
+  import('./src/ui.js').catch(err => {
+    document.getElementById('dataDump').textContent = 'Failed to load UI module: ' + (err && err.message) ;
+    console.error(err);
+  });
+</script>
+</body>
+</html>

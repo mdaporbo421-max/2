@@ -1,0 +1,27 @@
+{
+  "displayName": "Germany",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions: Lohnsteuer (income tax withholding using wage tables/tax class), social insurance contributions (pension, unemployment, statutory health insurance employee share, long-term care), and possible church tax. Health insurance for statutory-insured employees is withheld via payroll; private insurance is modelled as recurring optional range.",
+  "incomeTax": {
+    "type": "marginal",
+    "placeholder": true,
+    "notes": "Lohnsteuer requires tax-class-specific tables. Placeholder: use tax engine or official wage tax tables for production."
+  },
+  "contributions": [
+    { "label": "Pension insurance (employee)", "base": "gross", "rate": 0.093, "notes": "Employee portion ~9.3% (half of total statutory rate ~18.6%)." },
+    { "label": "Unemployment insurance (employee)", "base": "gross", "rate": 0.012, "notes": "Employee portion ~1.2%." },
+    { "label": "Statutory health insurance (employee share)", "base": "gross", "rate": 0.073, "additionalPercentRange": [0.0,0.015], "notes": "Employee pays ~7.3% plus half of insurer additional contribution." },
+    { "label": "Long-term care insurance (employee)", "base": "gross", "rate": 0.01525, "notes": "Approx. 1.525%; childless surcharge may apply." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Private health insurance (private insured)", "currency": "EUR", "amountAnnualRange": [2400,7200], "notes": "Private insurance optional; statutory-insured employees have payroll-withheld contributions instead." }
+  ],
+  "employerContributions": [
+    { "label": "Employer pension insurance (match)", "base": "gross", "rate": 0.093 },
+    { "label": "Employer unemployment insurance (match)", "base": "gross", "rate": 0.012 }
+  ],
+  "sources": [
+    { "document_title": "German social insurance & payroll guidance", "source_url": "https://www.bundesregierung.de/breg-en" }
+  ],
+  "disclaimer": "Lohnsteuer requires tax-table calculations and tax-class info. Verify exact insurer additional percentages and contribution assessment ceilings."
+}

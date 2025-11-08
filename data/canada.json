@@ -1,0 +1,38 @@
+{
+  "displayName": "Canada",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions that reduce take‑home pay: federal+provincial income tax (placeholder), CPP (or QPP), EI. Representative health-insurance range included as mandatoryRecurring to reflect take-home impact.",
+  "incomeTax": {
+    "type": "marginal",
+    "placeholder": true,
+    "notes": "Federal + provincial withholding requires CRA/provincial tables and TD1 values. This file contains placeholders; replace with CRA tables or integrate a withholding engine."
+  },
+  "contributions": [
+    { "label": "Canada Pension Plan (CPP) - employee", "base": "gross", "rate": 0.0595, "ceilingAnnual": 71300, "basicExemption": 3500, "notes": "Employee portion of CPP outside Quebec; employers match." },
+    { "label": "Employment Insurance (EI) - employee", "base": "gross", "rate": 0.0164, "ceilingAnnual": 65700, "notes": "Employee EI premium outside Quebec (2025). Employer pays higher rate." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Health insurance (employee supplemental/private)", "currency": "CAD", "amountAnnualRange": [600,3600], "notes": "Provincial public healthcare funded by taxes; supplemental/private premiums are common and included as a recurring range." }
+  ],
+  "subnational": {
+    "Quebec": {
+      "contributions": [
+        { "label": "Québec Pension Plan (QPP) - employee", "base": "gross", "rate": 0.064, "ceilingAnnual": 71300, "basicExemption": 3500 },
+        { "label": "EI - Quebec employee rate (special)", "base": "gross", "rate": 0.0131, "ceilingAnnual": 65700 }
+      ],
+      "notes": "Quebec uses QPP and has special EI rules; remittance to Retraite Québec/Revenu Québec."
+    }
+  },
+  "garnishments": [
+    { "label": "Default garnishment (preset)", "type": "percent", "rate": 0.05 }
+  ],
+  "employerContributions": [
+    { "label": "CPP employer (match)", "base": "gross", "rate": 0.0595, "ceilingAnnual": 71300 },
+    { "label": "EI employer (outside Quebec)", "base": "gross", "rate": 0.02296, "ceilingAnnual": 65700 }
+  ],
+  "sources": [
+    { "document_title": "Canada Revenue Agency - Payroll deductions and remittances", "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html" },
+    { "document_title": "CPP contribution rates and maximums", "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/canada-pension-plan.html" }
+  ],
+  "disclaimer": "Income tax withholding should use CRA/provincial tables. Values here model mandatory contributions and a representative health-insurance range; verify official CRA or provincial resources for production use."
+}

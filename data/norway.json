@@ -1,0 +1,24 @@
+{
+  "displayName": "Norway",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions: income tax withholding (municipal/state), employee national insurance contributions (trygdeavgift), and occupational pension contributions where applicable. Private health insurance optional; included as recurring range if user wants.",
+  "incomeTax": {
+    "type": "withholdingTable",
+    "placeholder": true,
+    "notes": "Withholding requires tax card data and national/municipal rates."
+  },
+  "contributions": [
+    { "label": "Employee national insurance (trygdeavgift)", "base": "gross", "rate": 0.082, "notes": "Approximate employee social contribution; verify with official sources." },
+    { "label": "Occupational pension (employee)", "base": "gross", "rate": 0.02, "notes": "Employee share depends on scheme." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Private health insurance (optional)", "currency": "NOK", "amountAnnualRange": [1200,6000] }
+  ],
+  "employerContributions": [
+    { "label": "Employer social contributions", "base": "gross", "rate": null }
+  ],
+  "sources": [
+    { "document_title": "Norwegian Tax Administration (Skatteetaten)", "source_url": "https://www.skatteetaten.no/en/" }
+  ],
+  "disclaimer": "Norwegian withholding is dependent on personal tax cards and municipality. Use official Skatteetaten guidance in production."
+}

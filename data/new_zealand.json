@@ -1,0 +1,24 @@
+{
+  "displayName": "New Zealand",
+  "last_updated": "2025-11-08",
+  "notes": "Mandatory deductions: PAYE (income tax withholding), ACC earner levies. Student loan repayments are mandatory when applicable (conditional). KiwiSaver is voluntary unless employee opts in. Private health insurance optional; represented as recurring range if user wants it included.",
+  "incomeTax": {
+    "type": "withholdingTable",
+    "placeholder": true,
+    "notes": "PAYE tables vary by frequency; use IRD tables for accurate withholding."
+  },
+  "contributions": [
+    { "label": "ACC earner levy", "base": "gross", "rate": 0.0146, "notes": "ACC earner levy rate example; verify current rate." }
+  ],
+  "mandatoryRecurring": [
+    { "label": "Student loan repayment (conditional)", "currency": "NZD", "amountPerPeriod": null, "notes": "Applied only if borrower has income above repayment threshold." },
+    { "label": "Private health insurance (optional)", "currency": "NZD", "amountAnnualRange": [600,2400] }
+  ],
+  "employerContributions": [
+    { "label": "Employer ACC levies", "base": "gross", "rate": null }
+  ],
+  "sources": [
+    { "document_title": "Inland Revenue - PAYE and ACC", "source_url": "https://www.ird.govt.nz/" }
+  ],
+  "disclaimer": "Use IRD PAYE tables and ACC official rates for production withholding."
+}
